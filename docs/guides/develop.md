@@ -4,7 +4,7 @@ How a change to Folder Regex Color is made: the declaration, the gestures, the b
 
 ## The declaration
 
-The repository is a consumer of `@jterrazz/typescript` and `@jterrazz/test`, and `studio.config.ts` says what it is: a `library` on `node` (a module its host imports through the manifest's `main`) with `"private": true`, since it is published to the Visual Studio Marketplace and never to npm, so the Publish pass leaves it. It declares one root beside the spine, `images/`, the Marketplace icon and the README's screenshot the `.vsix` ships. `oxlint.config.ts`, `oxfmt.config.ts`, `tsconfig.json` and `vitest.config.ts` are derived from it by `typescript fix`; none is edited by hand.
+The repository is a consumer of `@jterrazz/typescript`, `@jterrazz/documentation` and `@jterrazz/test`, and `studio.config.ts` says what it is: a `library` on `node` (a module its host imports through the manifest's `main`) with `"private": true`, since it is published to the Visual Studio Marketplace and never to npm, so the Publish pass leaves it. It declares one root beside the spine, `images/`, the Marketplace icon and the README's screenshot the `.vsix` ships. `oxlint.config.ts`, `oxfmt.config.ts`, `tsconfig.json` and `vitest.config.ts` are derived from it by `typescript fix`; none is edited by hand.
 
 ## The gestures
 
@@ -27,6 +27,15 @@ The manifest's `"type": "module"` is not decoration: without it the build names 
 
 To try a change in a real editor, open the repository in VS Code and run the `Run Extension` launch configuration, which builds once and opens an Extension Development Host window. There is no watch build yet: `typescript build` takes no `--watch`, and `typescript dev` runs an application, not a library. So each change is seen by building again (the default build task, `npm run build`) and reloading that window.
 
+## The overrides
+
+`overrides` in `package.json` lifts two development tools past versions with known flaws: Stryker and `vsce` ask for an old `minimatch`, and Stryker's `typed-rest-client` pins an old `qs`. Neither ships in the `.vsix`. Drop an entry once its tool asks for the fixed version itself, which `npm audit` confirms.
+
 ## Adding a color slot
 
 A `customN` slot is a `folderRegexColor.customN` entry in `package.json`'s `contributes.colors`, with `dark` and `light` defaults: the module imports the manifest at build time and makes a slot of each contributed color, so nothing in `src/` moves. The README's table of defaults lists them for users, and the `named-colors` scenario of the colors spec names one slot past the last; both move with the manifest.
+
+## Next
+
+- [Test](test.md) proves the change before you send it.
+- [Release](release.md) packages it for the Marketplace.

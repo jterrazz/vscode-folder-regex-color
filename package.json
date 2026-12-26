@@ -24,12 +24,24 @@
         "publish": "vsce publish"
     },
     "devDependencies": {
-        "@jterrazz/test": "^19.0.1",
-        "@jterrazz/typescript": "^12.5.0",
-        "@types/node": "^24.19.1",
+        "@jterrazz/documentation": "^1.2.1",
+        "@jterrazz/test": "^19.5.0",
+        "@jterrazz/typescript": "^13.2.0",
+        "@types/node": "^24.19.5",
         "@types/vscode": "^1.78.0",
-        "@vscode/vsce": "^4.0.0",
-        "vitest": "^5.0.5"
+        "@vscode/vsce": "^4.1.1",
+        "vitest": "^5.1.2"
+    },
+    "overrides": {
+        "@stryker-mutator/core": {
+            "minimatch": "^11.0.8"
+        },
+        "@vscode/vsce": {
+            "minimatch": "^11.0.8"
+        },
+        "typed-rest-client": {
+            "qs": "^6.16.1"
+        }
     },
     "contributes": {
         "configuration": {

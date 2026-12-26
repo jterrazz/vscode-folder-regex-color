@@ -23,3 +23,8 @@ A folder with no color takes a slot by its position in the list: the slot at tha
 ## The contribution points
 
 `package.json`'s `contributes` declares what VS Code reads before the extension runs: the `folder-regex-color.folders` setting (an array of objects with `regex`, `color`, `symbol` and `tooltip`) and the twenty `folderRegexColor.customN` theme colors. The module imports the manifest and makes a slot of each contributed color, `folderRegexColor.customN` named `customN`, so the build carries the list and the manifest is its one owner.
+
+## Next
+
+- [Develop](../guides/develop.md) builds a change and tries it in a real editor.
+- [Test](../guides/test.md) says what the specs prove about these rules.

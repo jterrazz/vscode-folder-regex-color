@@ -23,3 +23,8 @@ The specs load `dist/`, so a change to `src/` is seen only once built: `make tes
 ## What no spec proves
 
 The real editor: the host double is written from the API the extension reads, so a change in how VS Code itself calls the provider is caught only in an Extension Development Host window (`Run Extension`, [Develop](develop.md#the-build)).
+
+## Next
+
+- [Develop](develop.md) lists the commands and where a color slot is added.
+- [Release](release.md) comes once the checks pass.

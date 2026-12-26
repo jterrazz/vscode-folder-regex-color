@@ -13,3 +13,7 @@ Folder Regex Color is published to the Visual Studio Marketplace by hand, from a
 ## The Marketplace listing
 
 The fields `vsce` and the Marketplace read are declared once, in `package.json`: `publisher` (`Jterrazz`), `displayName`, `description`, `icon` (`images/logo.png`), `categories`, and `engines.vscode` (`^1.78.0`), the oldest VS Code the listing installs on. `version` is bumped by hand before each `npm run vsix` or `npm run publish`; there is no automated release.
+
+## Next
+
+- [Test](test.md#what-no-spec-proves) names what to check by hand before you publish.
