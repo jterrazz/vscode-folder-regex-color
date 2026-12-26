@@ -29,7 +29,7 @@ To try a change in a real editor, open the repository in VS Code and run the `Ru
 
 ## The overrides
 
-`overrides` in `package.json` lifts three tools of the check chain past versions with known flaws: Stryker and `vsce` ask for an old `minimatch`, Stryker's `typed-rest-client` pins an old `qs`, and `dependency-cruiser` pins an old `semver`. None of them ships in the `.vsix`. Drop an entry once its tool asks for the fixed version itself, which `npm audit` confirms.
+`overrides` in `package.json` lifts two development tools past versions with known flaws: Stryker and `vsce` ask for an old `minimatch`, and Stryker's `typed-rest-client` pins an old `qs`. Neither ships in the `.vsix`. Drop an entry once its tool asks for the fixed version itself, which `npm audit` confirms.
 
 ## Adding a color slot
 
