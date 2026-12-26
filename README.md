@@ -4,17 +4,19 @@ _Hey there, I'm Jean-Baptiste, just another developer doing weird things with co
 
 > Fork of [Folder Path Color](https://marketplace.visualstudio.com/items?itemName=VisbyDev.folder-path-color), but with regex paths. Original work by [Zain Chen](https://github.com/zainchen/vscode-folder-path-color).
 
-This extension allows you to color-code folders and files in Visual Studio Code by specifying paths regex and colors in your workspace settings. The colors are visible in the Explorer view and in the tabs, unless overridden by the app.
+## Why it exists
 
-![Screenshot](./images/screenshot-00.png)
+A large project opens as one long gray list, and the folders you need look like all the others. This extension allows you to color-code folders and files in Visual Studio Code by specifying paths regex and colors in your workspace settings. The colors are visible in the Explorer view and in the tabs, unless overridden by the app.
 
-![Screenshot](https://user-images.githubusercontent.com/5649576/243261401-2aa9ba17-c25e-40b0-b478-4da80d6a3b93.png)
+![The Explorer with the folders app, components and lib in red, yellow and green, and a test file in turquoise](./images/screenshot-00.png)
+
+![The Explorer and the tabs, where each of three folders has its color and a two-letter symbol: BE, CO and FE](https://user-images.githubusercontent.com/5649576/243261401-2aa9ba17-c25e-40b0-b478-4da80d6a3b93.png)
 
 Works in search and tabs as well.
 
 <img width="1057" alt="CleanShot 2023-06-05 at 15 43 35@2x" src="https://github.com/jacob-j/vscode-folder-path-color/assets/5649576/45f713a0-f1a1-42d2-bf44-206400ceaa3c">
 
-## Features
+## How it works
 
 This extension provides the ability to customize the appearance of folders in your workspace explorer. You can assign colors and symbols to folders based on their paths, and the assigned color and symbol will be displayed next to the folder name. You can also specify a tooltip for each folder, which will be displayed when you hover over the folder's symbol.
 
@@ -25,9 +27,11 @@ There are 20 slots for custom colors available, which you can update with the `w
 
 In the source control tab, custom colors on files won't be visible due to VS Code's design, but the symbol will still be displayed next to the file name, providing a visual cue even in this scenario.
 
-## Example Configuration
+## Try it
 
-Each entry of the folders list maps a regex to a color name: one of the six terminal colors (`blue`, `magenta`, `red`, `cyan`, `green`, `yellow`), one of the custom slots `custom1` to `custom20`, or any theme color id such as `charts.red`. An entry with no color is given one automatically. Here, five entries use five custom slots:
+Add entries to your workspace settings.
+
+Each entry of the `folder-regex-color.folders` list maps a regex to a color name: one of the six terminal colors (`blue`, `magenta`, `red`, `cyan`, `green`, `yellow`), one of the custom slots `custom1` to `custom20`, or any theme color id such as `charts.red`. An entry with no color is given one automatically. Here, five entries use five custom slots:
 
 ```json
 "folder-regex-color.folders": [
@@ -113,6 +117,14 @@ Example configuration with custom colors:
     "folderRegexColor.custom5": "#88FFAA"
 }
 ```
+
+## Find your way
+
+| You want to                      | Read                                          |
+| -------------------------------- | --------------------------------------------- |
+| Understand how a color is chosen | [Architecture](docs/concepts/architecture.md) |
+| Change the extension             | [Develop](docs/guides/develop.md)             |
+| See every page                   | [The map](docs/README.md)                     |
 
 ## Following extension guidelines
 
